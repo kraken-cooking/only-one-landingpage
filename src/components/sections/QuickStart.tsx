@@ -21,7 +21,7 @@ export function QuickStart() {
   return (
     <section className={`section ${styles.quickStart}`} id="quick-start">
       <div className="container">
-        <h2 className={styles.title}>{quickStart.title}</h2>
+        <h2 className={`section-title ${styles.title}`}>{quickStart.title}</h2>
         <div className={styles.tabs}>
           {quickStart.tabs.map((tab, i) => (
             <button
@@ -35,7 +35,7 @@ export function QuickStart() {
             </button>
           ))}
         </div>
-        <div className={styles.codeBlock}>
+        <div className={`quickstart-code ${styles.codeBlock}`}>
           <pre className={styles.code}>
             <code>{quickStart.tabs[activeTab].code}</code>
           </pre>

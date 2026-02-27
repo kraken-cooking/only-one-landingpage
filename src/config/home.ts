@@ -1,6 +1,6 @@
 import type { LandingConfig } from './types'
 
-/** Home page: our product — the landing page theme/template. */
+/** Home page: our product — the landing page theme/template. Show as many features as possible. */
 export const homeConfig: LandingConfig = {
   meta: {
     title: 'Only One Landing Page — Config-driven theme for any product',
@@ -57,7 +57,7 @@ export const homeConfig: LandingConfig = {
         icon: 'FiLayers',
         title: 'Layout presets',
         description:
-          'Developer (numbered sections), SaaS (clean), or Minimal. Switch in the floating menu and see it live.',
+          'Developer (numbered sections), SaaS (clean), or Minimal (single-column). Switch in the floating menu and see it live.',
       },
       {
         icon: 'FiCode',
@@ -83,6 +83,30 @@ export const homeConfig: LandingConfig = {
         description:
           'Built with React, Vite, and SCSS. Use it as-is or fork and extend. No backend required.',
       },
+      {
+        icon: 'FiCpu',
+        title: 'Floating menu',
+        description:
+          'Live customizer: theme, accent, layout, section toggles. Persists in localStorage. Share links with ?theme= & ?layout=.',
+      },
+      {
+        icon: 'FiUser',
+        title: 'URL params',
+        description:
+          'Override theme on load: ?theme=light&accent=emerald&layout=saas. Perfect for sharing a specific look with your team.',
+      },
+      {
+        icon: 'FiCamera',
+        title: 'Responsive-ready',
+        description:
+          'Desktop-first today; breakpoints and tokens are in place so you can extend to tablet and mobile when needed.',
+      },
+      {
+        icon: 'MdOutlineAutoFixHigh',
+        title: 'Sample page',
+        description:
+          'ClipBg sample shows a full product (background remove). Use it as reference, then replace with your own config.',
+      },
     ],
   },
   faq: {
@@ -103,24 +127,67 @@ export const homeConfig: LandingConfig = {
         answer:
           'Open the floating menu (palette button, bottom-right) and click "View sample page" to see a full example—a background-removal product built with this template.',
       },
+      {
+        question: 'What are the three layout presets?',
+        answer:
+          'Developer: numbered sections, uppercase hero, code-like feel. SaaS: clean, no numbers, conversion-focused. Minimal: single-column, lots of whitespace, typography-led.',
+      },
+      {
+        question: 'How does theming work?',
+        answer:
+          'Theme (dark/light/system) and accent (6 colors) are applied via CSS custom properties on the root. The floating menu updates them live; Copy Config exports your current choices.',
+      },
+      {
+        question: 'Can I add more sections?',
+        answer:
+          'Yes. Add a new section component and register it in the config and section toggles. The template is built so you can extend the section library and config schema.',
+      },
     ],
   },
   pricing: {
-    monthlyYearlyToggle: false,
+    monthlyYearlyToggle: true,
     plans: [
       {
-        name: 'Template',
-        price: 'Free',
+        name: 'Free',
+        price: '$0',
         period: '',
         features: [
           'Full source code',
-          'Config-driven content',
-          'Theme & layout switcher',
-          'React + Vite + SCSS',
-          'Use for any product',
+          'All layout presets',
+          'Theme & accent switcher',
+          'Section toggles',
+          'Copy config',
         ],
-        cta: 'Clone & customize',
+        cta: 'Clone repo',
+        highlighted: false,
+      },
+      {
+        name: 'Pro',
+        price: '$49',
+        period: '/one-time',
+        features: [
+          'Everything in Free',
+          'Priority updates',
+          'Extra section templates',
+          'Email support',
+          'Commercial use',
+        ],
+        cta: 'Get Pro',
         highlighted: true,
+      },
+      {
+        name: 'Team',
+        price: '$149',
+        period: '/one-time',
+        features: [
+          'Everything in Pro',
+          'Multi-page starter',
+          'Custom preset pack',
+          'Slack support',
+          'Unlimited projects',
+        ],
+        cta: 'Contact sales',
+        highlighted: false,
       },
     ],
   },
@@ -133,11 +200,11 @@ export const homeConfig: LandingConfig = {
       },
       {
         label: 'Install',
-        code: 'npm install',
+        code: 'npm install\nnpm run dev',
       },
       {
-        label: 'Run',
-        code: 'npm run dev\n# Edit src/config/default.ts or use the floating menu',
+        label: 'Customize',
+        code: '# Edit src/config/home.ts (this page) or src/config/sample.ts\n# Or use the floating menu and click Copy Config',
       },
     ],
   },

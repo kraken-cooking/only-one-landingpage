@@ -8,10 +8,10 @@ export function Hero() {
   return (
     <section className={styles.hero} id="hero">
       <div className={`container ${styles.inner}`}>
-        <div className={styles.content}>
+        <div className={`hero-content ${styles.content}`}>
           <h1 className={`${styles.headline} hero-headline`}>{hero.headline}</h1>
           <p className={styles.subtitle}>{hero.subtitle}</p>
-          <div className={styles.ctas}>
+          <div className={`hero-ctas ${styles.ctas}`}>
             <a href={hero.primaryCTA.href} className={styles.primaryCta}>
               {hero.primaryCTA.label}
             </a>

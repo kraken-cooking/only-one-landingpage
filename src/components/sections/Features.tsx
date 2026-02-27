@@ -12,8 +12,8 @@ export function Features() {
         {features.sectionLabel && (
           <span className="section-label">{features.sectionLabel}</span>
         )}
-        <h2 className={styles.title}>{features.title}</h2>
-        <div className={styles.grid}>
+        <h2 className={`section-title ${styles.title}`}>{features.title}</h2>
+        <div className={`features-grid ${styles.grid}`}>
           {features.items.map((item, i) => {
             const IconComponent = getFeatureIcon(item.icon)
             return (

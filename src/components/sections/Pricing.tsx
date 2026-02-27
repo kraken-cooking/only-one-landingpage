@@ -13,7 +13,7 @@ export function Pricing() {
   return (
     <section className={`section ${styles.pricing}`} id="pricing">
       <div className="container">
-        <h2 className={styles.title}>Pricing</h2>
+        <h2 className={`section-title ${styles.title}`}>Pricing</h2>
         {pricing.monthlyYearlyToggle && (
           <div className={styles.toggleWrap}>
             <span className={yearly ? styles.muted : undefined}>Monthly</span>
@@ -31,7 +31,7 @@ export function Pricing() {
             </span>
           </div>
         )}
-        <div className={styles.grid}>
+        <div className={`pricing-grid ${styles.grid}`}>
           {pricing.plans.map((plan, i) => (
             <div
               key={i}

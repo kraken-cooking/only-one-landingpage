@@ -13,8 +13,8 @@ export function Faq() {
   return (
     <section className={`section ${styles.faq}`} id="faq">
       <div className="container">
-        <h2 className={styles.title}>{faq.title}</h2>
-        <div className={styles.list}>
+        <h2 className={`section-title ${styles.title}`}>{faq.title}</h2>
+        <div className={`faq-list ${styles.list}`}>
           {faq.items.map((item, i) => (
             <div
               key={i}
