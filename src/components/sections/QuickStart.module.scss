@@ -1,0 +1,68 @@
+@use '@/styles/tokens' as *;
+
+.quickStart {
+  background-color: var(--bg-secondary);
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 $space-xl;
+  color: var(--text-primary);
+}
+
+.tabs {
+  display: flex;
+  gap: $space-xs;
+  margin-bottom: $space-md;
+}
+
+.tab {
+  padding: $space-sm $space-lg;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: $radius-md;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &[data-active='true'] {
+    background-color: var(--bg-card);
+    color: var(--color-accent);
+    border: 1px solid var(--border);
+  }
+  &:hover:not([data-active='true']) {
+    background-color: var(--bg-card-hover);
+    color: var(--text-primary);
+  }
+}
+
+.codeBlock {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  padding: $space-lg $space-xl;
+  padding-right: 3rem;
+}
+
+.code {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.copyBtn {
+  position: absolute;
+  top: $space-md;
+  right: $space-md;
+  padding: $space-sm;
+  color: var(--text-muted);
+  border-radius: $radius-sm;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  &:hover {
+    color: var(--color-accent);
+    background-color: var(--bg-card-hover);
+  }
+}

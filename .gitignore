@@ -3,3 +3,10 @@
 .env.local
 *.env
 
+
+# Project config
+
+dist/
+node_modules/
+
+tsconfig.tsbuildinfo

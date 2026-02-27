@@ -1,0 +1,56 @@
+@use '@/styles/tokens' as *;
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease;
+}
+
+.inner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $space-md $space-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xl;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+  a {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
+
+.cta {
+  padding: $space-sm $space-lg;
+  background-color: var(--color-accent);
+  color: white !important;
+  border-radius: $radius-md;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  &:hover {
+    background-color: var(--color-accent-hover);
+    color: white !important;
+  }
+}

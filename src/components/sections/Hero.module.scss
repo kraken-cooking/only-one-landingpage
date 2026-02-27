@@ -1,0 +1,87 @@
+@use '@/styles/tokens' as *;
+
+.hero {
+  background: var(--gradient-hero);
+  padding-top: $section-y * 1.5;
+  padding-bottom: $section-y * 1.5;
+}
+
+.inner {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.content {
+  max-width: 42rem;
+}
+
+.headline {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin: 0 0 $space-lg;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 $space-xl;
+}
+
+.ctas {
+  display: flex;
+  gap: $space-md;
+  margin-bottom: $space-2xl;
+}
+
+.primaryCta {
+  display: inline-block;
+  padding: $space-md $space-xl;
+  background-color: var(--color-accent);
+  color: white !important;
+  font-weight: 600;
+  border-radius: $radius-md;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  &:hover {
+    background-color: var(--color-accent-hover);
+    color: white !important;
+    transform: scale(1.02);
+  }
+}
+
+.secondaryCta {
+  display: inline-block;
+  padding: $space-md $space-xl;
+  border: 1px solid var(--border);
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  border-radius: $radius-md;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  &:hover {
+    border-color: var(--color-accent);
+    background-color: var(--bg-card);
+    color: var(--text-primary) !important;
+  }
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-lg;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.stat {
+  strong {
+    color: var(--text-primary);
+    margin-right: $space-xs;
+  }
+  &:not(:last-child)::after {
+    content: '·';
+    margin-left: $space-lg;
+    color: var(--text-muted);
+  }
+}

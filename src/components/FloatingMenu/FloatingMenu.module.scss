@@ -1,0 +1,181 @@
+@use '@/styles/tokens' as *;
+
+.wrap {
+  position: fixed;
+  bottom: $space-xl;
+  right: $space-xl;
+  z-index: 1000;
+}
+
+.fab {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  &:hover {
+    background-color: var(--color-accent-hover);
+    transform: scale(1.05);
+  }
+}
+
+.panel {
+  position: absolute;
+  bottom: calc(100% + $space-md);
+  right: 0;
+  width: 320px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  padding: $space-lg;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-lg;
+}
+
+.panelTitle {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--text-primary);
+}
+
+.closeBtn {
+  padding: $space-xs;
+  color: var(--text-muted);
+  border-radius: $radius-sm;
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+  }
+}
+
+.section {
+  margin-bottom: $space-xl;
+  &:last-of-type {
+    margin-bottom: $space-lg;
+  }
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: $space-sm;
+}
+
+.themeRow,
+.layoutRow {
+  display: flex;
+  gap: $space-xs;
+}
+
+.themeBtn,
+.layoutBtn {
+  flex: 1;
+  padding: $space-sm $space-md;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  transition: all 0.2s ease;
+  &[data-active='true'] {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+  }
+  &:hover:not([data-active='true']) {
+    background-color: var(--bg-card-hover);
+    color: var(--text-primary);
+  }
+}
+
+.accentRow {
+  display: flex;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.accentSwatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: $radius-md;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  &[data-active='true'] {
+    border-color: var(--text-primary);
+    transform: scale(1.15);
+  }
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  input {
+    accent-color: var(--color-accent);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $space-sm;
+  padding-top: $space-md;
+  border-top: 1px solid var(--border);
+}
+
+.copyBtn {
+  flex: 1;
+  padding: $space-sm $space-md;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-accent);
+  border-radius: $radius-md;
+  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: var(--color-accent-hover);
+  }
+}
+
+.resetBtn {
+  padding: $space-sm $space-md;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+  }
+}

@@ -1,0 +1,40 @@
+@use '@/styles/tokens' as *;
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+}
+
+.inner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $space-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xl;
+}
+
+.logo {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.links {
+  display: flex;
+  gap: $space-lg;
+  a {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    &:hover {
+      color: var(--text-secondary);
+    }
+  }
+}
+
+.copy {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

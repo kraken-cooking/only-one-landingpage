@@ -1,0 +1,56 @@
+@use '@/styles/tokens' as *;
+
+.features {
+  background-color: var(--bg-primary);
+}
+
+.section-label {
+  display: block;
+  margin-bottom: $space-sm;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 $space-2xl;
+  color: var(--text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-xl;
+}
+
+.card {
+  padding: $space-xl;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: $space-md;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 $space-sm;
+  color: var(--text-primary);
+}
+
+.description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}

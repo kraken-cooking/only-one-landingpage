@@ -1,0 +1,60 @@
+@use '@/styles/tokens' as *;
+
+.faq {
+  background-color: var(--bg-secondary);
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 $space-2xl;
+  color: var(--text-primary);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-md;
+  max-width: 56rem;
+}
+
+.item {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: $space-lg $space-xl;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: var(--bg-card-hover);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.item[data-open='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.answer {
+  padding: 0 $space-xl $space-lg;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
