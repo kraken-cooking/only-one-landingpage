@@ -117,6 +117,8 @@ export const sampleConfig: LandingConfig = {
         name: 'Starter',
         price: '$9',
         period: '/month',
+        priceYearly: '$90',
+        periodYearly: '/year',
         features: [
           '200 images/month',
           'HD export (4K)',
@@ -131,6 +133,8 @@ export const sampleConfig: LandingConfig = {
         name: 'Pro',
         price: '$29',
         period: '/month',
+        priceYearly: '$290',
+        periodYearly: '/year',
         features: [
           '2,000 images/month',
           'Batch upload (50 at once)',
@@ -145,6 +149,8 @@ export const sampleConfig: LandingConfig = {
         name: 'Business',
         price: '$99',
         period: '/month',
+        priceYearly: '$990',
+        periodYearly: '/year',
         features: [
           '10,000 images/month',
           'Unlimited batch',

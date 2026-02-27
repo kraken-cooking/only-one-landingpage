@@ -43,6 +43,8 @@ export interface LandingConfig {
       name: string
       price: string
       period: string
+      priceYearly?: string
+      periodYearly?: string
       features: string[]
       cta: string
       highlighted?: boolean

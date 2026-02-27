@@ -15,7 +15,7 @@ export function Pricing() {
       <div className="container">
         <h2 className={`section-title ${styles.title}`}>Pricing</h2>
         {pricing.monthlyYearlyToggle && (
-          <div className={styles.toggleWrap}>
+          <div className={`pricing-toggle-wrap ${styles.toggleWrap}`}>
             <span className={yearly ? styles.muted : undefined}>Monthly</span>
             <button
               type="button"
@@ -32,7 +32,11 @@ export function Pricing() {
           </div>
         )}
         <div className={`pricing-grid ${styles.grid}`}>
-          {pricing.plans.map((plan, i) => (
+          {pricing.plans.map((plan, i) => {
+            const showYearly = pricing.monthlyYearlyToggle && yearly && plan.priceYearly != null
+            const displayPrice = showYearly ? plan.priceYearly : plan.price
+            const displayPeriod = showYearly ? (plan.periodYearly ?? '/year') : plan.period
+            return (
             <div
               key={i}
               className={styles.card}
@@ -40,8 +44,8 @@ export function Pricing() {
             >
               <h3 className={styles.planName}>{plan.name}</h3>
               <div className={styles.price}>
-                {plan.price}
-                <span className={styles.period}>{plan.period}</span>
+                {displayPrice}
+                <span className={styles.period}>{displayPeriod}</span>
               </div>
               <ul className={styles.features}>
                 {plan.features.map((f, j) => (
@@ -55,7 +59,8 @@ export function Pricing() {
                 {plan.cta}
               </a>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
