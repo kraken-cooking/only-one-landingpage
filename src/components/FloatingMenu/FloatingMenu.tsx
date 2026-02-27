@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useConfig } from '@/context/ConfigContext'
+import { ROUTES } from '@/config/routes'
 import { Palette, X } from 'lucide-react'
 import type { ThemePreset, AccentPreset, LayoutPreset } from '@/config/types'
 import { SECTION_IDS } from '@/config/types'
@@ -45,8 +47,10 @@ export function FloatingMenu() {
     copyConfig,
     resetMenu,
   } = useConfig()
+  const location = useLocation()
   const [open, setOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
+  const isSample = location.pathname === ROUTES.sample
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -158,6 +162,18 @@ export function FloatingMenu() {
                 </label>
               ))}
             </div>
+          </div>
+
+          <div className={styles.navLink}>
+            {isSample ? (
+              <Link to={ROUTES.home} className={styles.sampleLink}>
+                Back to home
+              </Link>
+            ) : (
+              <Link to={ROUTES.sample} className={styles.sampleLink}>
+                View sample page
+              </Link>
+            )}
           </div>
 
           <div className={styles.actions}>

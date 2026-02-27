@@ -37,8 +37,14 @@
 
 .icon {
   font-size: 2rem;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   margin-bottom: $space-md;
+  color: var(--color-accent);
+  svg {
+    flex-shrink: 0;
+  }
 }
 
 .cardTitle {

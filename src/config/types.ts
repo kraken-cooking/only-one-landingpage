@@ -17,6 +17,7 @@ export interface LandingConfig {
   }
   nav: {
     logoText: string
+    logoIcon?: string
     links: { label: string; href: string }[]
     cta: { label: string; href: string }
   }

@@ -59,7 +59,8 @@ button {
 }
 
 // Preset: developer — uppercase hero, numbered labels
-.preset-developer .hero__headline {
+// Use .hero-headline (added in Hero.tsx) so preset selectors match; CSS Modules hash class names.
+.preset-developer .hero-headline {
   text-transform: uppercase;
   letter-spacing: 0.02em;
   font-weight: 700;
@@ -73,7 +74,7 @@ button {
 }
 
 // Preset: saas — sentence case, no numbers
-.preset-saas .hero__headline {
+.preset-saas .hero-headline {
   text-transform: none;
   font-weight: 600;
 }

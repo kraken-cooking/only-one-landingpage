@@ -9,12 +9,25 @@ export interface MenuState {
   enabledSections: Record<string, boolean>
 }
 
-export function getInitialMenuState(defaultSections: Record<string, boolean>): MenuState {
+export interface MenuStateDefaults {
+  theme?: ThemePreset
+  accent?: AccentPreset
+  layout?: LayoutPreset
+}
+
+export function getInitialMenuState(
+  defaultSections: Record<string, boolean>,
+  defaults?: MenuStateDefaults
+): MenuState {
+  const fallbackTheme = defaults?.theme ?? 'dark'
+  const fallbackAccent = defaults?.accent ?? 'indigo'
+  const fallbackLayout = defaults?.layout ?? 'developer'
+
   if (typeof window === 'undefined') {
     return {
-      theme: 'dark',
-      accent: 'indigo',
-      layout: 'developer',
+      theme: fallbackTheme,
+      accent: fallbackAccent,
+      layout: fallbackLayout,
       enabledSections: { ...defaultSections },
     }
   }
@@ -33,9 +46,9 @@ export function getInitialMenuState(defaultSections: Record<string, boolean>): M
   }
 
   return {
-    theme: theme ?? (stored.theme ?? 'dark'),
-    accent: accent ?? (stored.accent ?? 'indigo'),
-    layout: layout ?? (stored.layout ?? 'developer'),
+    theme: theme ?? stored.theme ?? fallbackTheme,
+    accent: accent ?? stored.accent ?? fallbackAccent,
+    layout: layout ?? stored.layout ?? fallbackLayout,
     enabledSections: { ...defaultSections, ...stored.enabledSections },
   }
 }

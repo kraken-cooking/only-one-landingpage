@@ -145,11 +145,31 @@
   }
 }
 
+.navLink {
+  margin-bottom: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid var(--border);
+}
+
+.sampleLink {
+  display: block;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  padding: $space-sm;
+  border-radius: $radius-md;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &:hover {
+    background-color: var(--bg-card-hover);
+    color: var(--color-accent-hover);
+  }
+}
+
 .actions {
   display: flex;
   gap: $space-sm;
   padding-top: $space-md;
-  border-top: 1px solid var(--border);
 }
 
 .copyBtn {

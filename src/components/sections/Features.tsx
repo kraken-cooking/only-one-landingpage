@@ -1,4 +1,5 @@
 import { useConfig } from '@/context/ConfigContext'
+import { getFeatureIcon } from '@/lib/icons'
 import styles from './Features.module.scss'
 
 export function Features() {
@@ -13,13 +14,22 @@ export function Features() {
         )}
         <h2 className={styles.title}>{features.title}</h2>
         <div className={styles.grid}>
-          {features.items.map((item, i) => (
-            <div key={i} className={styles.card}>
-              <span className={styles.icon}>{item.icon}</span>
-              <h3 className={styles.cardTitle}>{item.title}</h3>
-              <p className={styles.description}>{item.description}</p>
-            </div>
-          ))}
+          {features.items.map((item, i) => {
+            const IconComponent = getFeatureIcon(item.icon)
+            return (
+              <div key={i} className={styles.card}>
+                <span className={styles.icon}>
+                  {IconComponent ? (
+                    <IconComponent size={32} aria-hidden />
+                  ) : (
+                    item.icon
+                  )}
+                </span>
+                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <p className={styles.description}>{item.description}</p>
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

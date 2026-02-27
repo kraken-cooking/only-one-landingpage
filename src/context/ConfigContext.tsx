@@ -7,7 +7,6 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { defaultConfig } from '@/config/default'
 import type { LandingConfig } from '@/config/types'
 import {
   applyThemeToDom,
@@ -34,10 +33,22 @@ interface ConfigContextValue {
 
 const ConfigContext = createContext<ConfigContextValue | null>(null)
 
-export function ConfigProvider({ children }: { children: ReactNode }) {
-  const [config] = useState<LandingConfig>(() => defaultConfig)
+interface ConfigProviderProps {
+  children: ReactNode
+  initialConfig: LandingConfig
+}
+
+export function ConfigProvider({ children, initialConfig }: ConfigProviderProps) {
+  const [config] = useState<LandingConfig>(() => initialConfig)
   const [menu, setMenu] = useState<MenuState>(() =>
-    getInitialMenuState({ ...defaultConfig.layout.enabledSections })
+    getInitialMenuState(
+      { ...initialConfig.layout.enabledSections },
+      {
+        theme: initialConfig.theme.preset,
+        accent: initialConfig.theme.accent,
+        layout: initialConfig.layout.preset,
+      }
+    )
   )
 
   useEffect(() => {
@@ -90,8 +101,17 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   }, [effectiveConfig, menu.enabledSections])
 
   const resetMenu = useCallback(() => {
-    setMenu(getInitialMenuState(defaultConfig.layout.enabledSections))
-  }, [])
+    setMenu(
+      getInitialMenuState(
+        { ...config.layout.enabledSections },
+        {
+          theme: config.theme.preset,
+          accent: config.theme.accent,
+          layout: config.layout.preset,
+        }
+      )
+    )
+  }, [config])
 
   const value = useMemo(
     () => ({
